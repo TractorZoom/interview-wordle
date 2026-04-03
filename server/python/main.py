@@ -45,10 +45,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
-    def log_message(self, format, *args):
-        print(f"{self.address_string()} - {format % args}")
-
-
 if __name__ == "__main__":
     server = HTTPServer(("", PORT), Handler)
     print(f"Server running on http://localhost:{PORT}")

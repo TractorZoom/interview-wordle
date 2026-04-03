@@ -32,15 +32,10 @@ const server = createServer((req, res) => {
 			body += chunk.toString();
 		});
 		req.on("end", () => {
-			try {
-				const { guess } = JSON.parse(body) as { guess: string };
-				const result = formatGuess(guess.toUpperCase());
-				res.writeHead(200, { "Content-Type": "application/json" });
-				res.end(JSON.stringify(result));
-			} catch {
-				res.writeHead(400, { "Content-Type": "application/json" });
-				res.end(JSON.stringify({ error: "Invalid request body" }));
-			}
+			const { guess } = JSON.parse(body) as { guess: string };
+			const result = formatGuess(guess.toUpperCase());
+			res.writeHead(200, { "Content-Type": "application/json" });
+			res.end(JSON.stringify(result));
 		});
 		return;
 	}
