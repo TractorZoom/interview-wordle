@@ -1,11 +1,19 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import Literal, TypedDict
 
 SOLUTION = "REACT"
 PORT = 3001
 
+LetterStatus = Literal["correct", "present", "absent", "empty"]
 
-def format_guess(guess: str) -> list[dict]:
+
+class FormattedLetter(TypedDict):
+    key: str
+    status: LetterStatus
+
+
+def format_guess(guess: str) -> list[FormattedLetter]:
     # TODO: implement format_guess
     return []
 
@@ -20,21 +28,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/format-guess":
             length = int(self.headers.get("Content-Length", 0))
             body = self.rfile.read(length)
-            try:
-                data = json.loads(body)
-                guess = data["guess"].upper()
-                result = format_guess(guess)
-                self.send_response(200)
-                self._set_cors_headers()
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps(result).encode())
-            except Exception:
-                self.send_response(400)
-                self._set_cors_headers()
-                self.send_header("Content-Type", "application/json")
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": "Invalid request body"}).encode())
+            data = json.loads(body)
+            guess = data["guess"].upper()
+            result = format_guess(guess)
+            self.send_response(200)
+            self._set_cors_headers()
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode())
         else:
             self.send_response(404)
             self.end_headers()
