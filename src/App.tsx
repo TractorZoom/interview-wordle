@@ -11,20 +11,19 @@ interface FormattedLetter {
   status: LetterStatus;
 }
 
-export const formatGuess = (guess: string): FormattedLetter[] => {
-  //TODO: Implement the logic to format the guess
-
-  return [];
-};
-
 const useWordle = (solution: string) => {
   const [guesses, setGuesses] = useState<FormattedLetter[][]>([]);
   const [currentGuess, setCurrentGuess] = useState<string>("");
   const [isGameOver, setIsGameOver] = useState<boolean>(false);
 
   const addNewGuess = useCallback(
-    (guess: string) => {
-      const formatted = formatGuess(guess);
+    async (guess: string) => {
+      const response = await fetch("/api/format-guess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guess }),
+      });
+      const formatted = (await response.json()) as FormattedLetter[];
       setGuesses((prev) => [...prev, formatted]);
       setCurrentGuess("");
 

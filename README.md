@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# Interview Wordle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Wordle clone used as a technical interview exercise. The frontend is complete — your task is to implement the `format_guess` / `formatGuess` function in the server language of your choice.
 
-Currently, two official plugins are available:
+## How it works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The React frontend handles all UI and game logic. When a guess is submitted, it calls `POST /api/format-guess` on a local server. The server is responsible for comparing the guess against the solution and returning the result.
 
-## React Compiler
+**Your job:** implement the function that evaluates a guess and returns the status of each letter.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### API contract
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+POST /api/format-guess
+Body:    { "guess": "CRANE" }
+Returns: [{ "key": "C", "status": "absent" }, { "key": "R", "status": "correct" }, ...]
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Letter statuses:
+- `"correct"` — right letter, right position
+- `"present"` — right letter, wrong position
+- `"absent"` — letter not in the word
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Running the project
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You need two terminals: one for the frontend, one for the server.
+
+**Terminal 1 — Frontend**
+
+```bash
+npm install
+npm run dev
 ```
+
+The app will be available at `http://localhost:5173`.
+
+**Terminal 2 — Server** (pick a language below)
+
+---
+
+## Server: TypeScript
+
+**Requirements:** Node.js 18+
+
+```bash
+cd server/typescript
+npm install
+npm start
+```
+
+Implement `formatGuess` in `server/typescript/index.ts`.
+
+---
+
+## Server: Python
+
+**Requirements:** Python 3.10+
+
+```bash
+python server/python/main.py
+```
+
+No dependencies to install — uses the standard library only.
+
+Implement `format_guess` in `server/python/main.py`.
